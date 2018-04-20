@@ -5,6 +5,8 @@
 ### VMEmperorTest
 Base class for all VMEmperor tests
 
+This class ensures that VMEmperor app object uses `SqlAlchemyAuthenticator` authenticator for testing purposes
+
 ### VMEmperorNoLoginTest
 
 These are public api methods tests, i.e. tests that are working without prior login
@@ -27,10 +29,15 @@ Methods of this class test API methods from an admin's perspective
 
 
 #### test_vmlist
-== wat ==
-
 tests that `websocket_connect` opens a connection via `/vmlist` 
 
 Just prints all messages coming to socket
 
 This test is incomplete and you should kill it yourself
+Uses ~~genTest~~
+
+### VmEmperorAfterLoginTest
+
+These are private API methods tests, require login
+
+`setUp` logins with username `john` and password `john` 
