@@ -24,20 +24,22 @@ tests that `/list_pools` prints correct pool data
 
 ### VmEmperorAfterAdminLoginTest
 Methods of this class test API methods from an admin's perspective
-`setUp` sets admin cookie, so you need to use HTTPRequest's `self.headers` 
+`setUp` sets admin cookie, so you need to use HTTPRequest's `self.headers`
 
 
 
 #### test_vmlist
-tests that `websocket_connect` opens a connection via `/vmlist` 
+tests that `websocket_connect` opens a connection via `/vmlist`
 
 Just prints all messages coming to socket
 
 This test is incomplete and you should kill it yourself
-Uses ~~genTest~~
+Uses [genTest](http://www.tornadoweb.org/en/stable/testing.html#tornado.testing.gen_test)
+
+*See also: [tornado coroutine](http://www.tornadoweb.org/en/stable/gen.html#tornado.gen.coroutine) and [python coroutine](https://docs.python.org/3/library/asyncio-task.html#coroutine)*
 
 ### VmEmperorAfterLoginTest
 
 These are private API methods tests, require login
 
-`setUp` logins with username `john` and password `john` 
+`setUp` logins with username `john` and password `john`
