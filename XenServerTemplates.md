@@ -1,0 +1,33 @@
+# VMEmperor Template Configuration
+
+## Supported platforms
+
+- Ubuntu (up to Bionic)
+- CentOS 6
+- Debian (up to Wheezy)
+
+## Prerequisites
+
+In order to benefit from auto-installation features, you must either:
+
+- have a template with `reference-label` set (this requirement is satisfied in all XenServer installations)
+- or set `os_kind` manually to either `ubuntu`, `debian` or `centos`
+
+## Setting os_kind
+### debian-based systems
+
+1. Copy your existing PV installation template and add `os_kind` field to `other-config`. Set it to `ubuntu` or `debian` depending on your distro:
+```bash
+xe template-param-set uuid=your_uuid other-config:os_kind=ubuntu
+```
+2. Set `debian-release` to appropriate Debian/Ubuntu release:
+```bash
+xe template-param-set uuid=your_uuid other-config:debian-release=bionic
+```
+### CentOS
+TODO
+
+## Enabling templates
+In order to make template seen by VMEmperor users, you must set `vmemperor` tag. You can do it in XenCenter:
+
+Right-click on a template -> Properties -> General -> Tags -> Edit tags... -> input "vmemperor" -> Create -> Check the checkbox.
