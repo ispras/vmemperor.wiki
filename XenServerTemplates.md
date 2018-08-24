@@ -1,4 +1,4 @@
-# VMEmperor Template Configuration
+# VMEmperor Template Configuration for auto installation features
 
 ## Supported platforms
 
