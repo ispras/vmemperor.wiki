@@ -9,6 +9,15 @@ Return code `400`
 
 #### Malformed JSON
 Return code `500`
+
+##### Wrong UUID
+```json
+{
+  "status": "bad request",
+  "message": "{\"message\": \"Failed to initialize object of type <TYPE> with UUID <UUID>\", \"details\": [\"UUID_INVALID\", \"<TYPE>\", \"<UUID>\"]}"
+}
+```
+Return code `400`
 ## Login
 These methods should be used for authentication. They set a cookie.
 
@@ -148,7 +157,7 @@ Single VM information
       "type": "Disk"
     },
     "OpaqueRef:badd9f42-f46f-5564-24ce-ad5400a82d2e": {
-      "VDI": "db199908-f133-4c7f-b06c-10ac2784ad5d",
+      "VDI": "db199908-f133-4c7f-b06c-10ac2784ad5JSONd",
       "attached": true,
       "bootable": true,
       "device": "xvdb",
@@ -198,3 +207,68 @@ The format is the same as a single initial record [VMList](./VMList)
 }
 ```
 (for now you need `launch` privilege to call `/vminfo`)
+
+
+
+
+### POST `/startstopvm`
+Start or stop a VM
+
+#### Arguments
+
+| Name     | Description                          | Required | See also            |
+| -------- | ------------------------------------ | -------- | ------------------- |
+| `uuid`   | Virtual machine UUID                 | Yes      | [VMList](./VMList)  |
+| `enable` | `true` - start VM, `false` - stop VM | Yes      | (This is JSON bool) |
+|          |                                      |          |                     |
+#### Normal response
+```JSON
+{"status": "ok"}
+```
+code `200`
+
+#### Notes
+
+Any `enable` value besides `"False"` in any register and `false` resolves to `true`
+
+### POST `/rebootvm`
+Reboot a VM
+
+#### Arguments
+
+| Name     | Description                          | Required | See also            |
+| -------- | ------------------------------------ | -------- | ------------------- |
+| `uuid`   | Virtual machine UUID                 | Yes      | [VMList](./VMList)  |
+#### Normal response
+```JSON
+{"status": "ok"}
+```
+code `200`
+
+### GET `/tmpllist`
+Get template list
+
+
+#### Normal response
+```json
+[
+  {
+    "hvm": false,
+    "name_label": "Ubuntu Lucid Lynx 10.04 (32-bit)",
+    "os_kind": "ubuntu",
+    "ref": "OpaqueRef:bc91c4f9-5f42-6f6a-5da2-1c5e413b633c",
+    "uuid": "0e9d218d-03ef-49be-934a-dbc47c206957"
+  },
+  ...
+]
+```
+
+##### Template record fields
+
+| Name       | Type   | Description                                                                                                                                                                |     |
+| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| hvm        | bool   | `true` if the template has hardware-assisted virtualization enabled                                                                                                        |     |
+| name_label | string | Human-readable template name                                                                                                                                               |     |
+| os_kind    | string | If present, indicates that this template provides automatic installation of certain Linux distribution family. For now, only `ubuntu`, `debian` and `centos` are supported |     |
+| ref        | string | Unique template ID for session (ignore it for now)                                                                                                                         |     |
+| uuid           |  string      |  Unique template ID                                                                                                                                                                       |     |
