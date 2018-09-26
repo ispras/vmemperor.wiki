@@ -115,3 +115,86 @@ For example, if VM network connection has been failed, it might return something
 #### Errors
 ##### Invalid task id
 Empty response, code `404`
+
+
+### POST `/vminfo`
+Single VM information
+
+#### Normal response
+```json
+{
+  "PV_drivers_up_to_date": true,
+  "PV_drivers_version": {
+    "build": "0",
+    "major": "6",
+    "micro": "80",
+    "minor": "6"
+  },
+  "access": [
+    {
+      "access": [
+        "all"
+      ],
+      "userid": "users/570e9a59-e3bd-42c5-87ee-d46b312dbfcb"
+    }
+  ],
+  "disks": {
+    "OpaqueRef:22908078-40ac-a8c2-3cb2-c5c69501a1b2": {
+      "VDI": "f6a0f7fc-2ecb-4351-b668-c191e4316d16",
+      "attached": true,
+      "bootable": true,
+      "device": "xvda",
+      "mode": "RW",
+      "type": "Disk"
+    },
+    "OpaqueRef:badd9f42-f46f-5564-24ce-ad5400a82d2e": {
+      "VDI": "db199908-f133-4c7f-b06c-10ac2784ad5d",
+      "attached": true,
+      "bootable": true,
+      "device": "xvdb",
+      "mode": "RO",
+      "type": "CD"
+    }
+  },
+  "domain_type": "hvm",
+  "guest_metrics": "OpaqueRef:f8f19c2d-8e63-7c1a-9785-432ab81e42b2",
+  "install_time": "2018-09-25T15:35:58+00:00",
+  "memory_actual": "1073733632",
+  "metrics": "OpaqueRef:f41de3c8-7f6e-8401-0e96-4db67cd0299a",
+  "name_label": "Test VM2",
+  "networks": {
+    "0": {
+      "MAC": "c2:ff:21:05:26:61",
+      "VIF": "OpaqueRef:69daed43-3503-4592-96a2-51b0e929b161",
+      "attached": true,
+      "ip": "10.10.10.21",
+      "ipv6": "fe80::c0ff:21ff:fe05:2661",
+      "network": "920b8d47-9945-63d8-4b04-ad06c65d950a",
+      "status": ""
+    }
+  },
+  "os_version": {
+    "distro": "ubuntu",
+    "major": "18",
+    "minor": "04",
+    "name": "Ubuntu 18.04.1 LTS",
+    "uname": "4.15.0-34-generic"
+  },
+  "power_state": "Running",
+  "ref": "OpaqueRef:f297e37a-ccab-8f57-00d9-b65046fde5a3",
+  "start_time": "2018-09-25T15:47:30+00:00",
+  "uuid": "754ef052-1825-f54b-82db-d77ad71f7a7c"
+}
+
+```
+The format is the same as a single value in [VMList](./VMList.md)
+
+#### Errors
+##### Access denied
+```json
+{
+   "status": "access denied", "message": "Unauthorized attempt (no info
+  on access rights): needs privilege 'launch'"
+}
+```
+(for now you need `launch` privilege to call `/vminfo`)
