@@ -187,7 +187,7 @@ Single VM information
 }
 
 ```
-The format is the same as a single value in [VMList](./VMList.md)
+The format is the same as a single value in [VMList](./VMList)
 
 #### Errors
 ##### Access denied
