@@ -271,4 +271,133 @@ Get template list
 | name_label | string | Human-readable template name                                                                                                                                               |     |
 | os_kind    | string | If present, indicates that this template provides automatic installation of certain Linux distribution family. For now, only `ubuntu`, `debian` and `centos` are supported |     |
 | ref        | string | Unique template ID for session (ignore it for now)                                                                                                                         |     |
-| uuid           |  string      |  Unique template ID                                                                                                                                                                       |     |
+| uuid       | string | Unique template ID                                                                                                                                                         |     |
+
+### GET `/poollist`
+List of all pools, hosts and their capabilities
+
+#### Example
+```JSON
+[
+  {
+    "networks": [
+      {
+        "uuid": "920b8d47-9945-63d8-4b04-ad06c65d950a",
+        "name_label": "Pool-wide network associated with eth0"
+      },
+      {
+        "uuid": "9d7f44b3-56c4-04ee-8088-e35f9ecedc19",
+        "name_label": "second net"
+      }
+    ],
+    "storage_resources": [
+      {
+        "uuid": "88458f94-2e69-6332-423a-00eba8f2008c",
+        "name_label": "Local storage (Available 558 GB)"
+      }
+    ],
+    "hdd_available": 558.404296875,
+    "host_list": [
+      {
+        "name_label": "emperordev",
+        "resident_VMs": [
+          "OpaqueRef:534dc785-f818-cd62-0d94-2da05796db77"
+        ],
+        "software_version": {
+          "product_version": "7.2.0",
+          "product_version_text": "7.2",
+          "product_version_text_short": "7.2",
+          "platform_name": "XCP",
+          "platform_version": "2.3.0",
+          "product_brand": "XenServer",
+          "build_number": "release/falcon/master/8",
+          "hostname": "f7d02093adae",
+          "date": "2017-05-11",
+          "dbv": "2017.0517",
+          "xapi": "1.9",
+          "xen": "4.7.2-2.2",
+          "linux": "4.4.0+10",
+          "xencenter_min": "2.7",
+          "xencenter_max": "2.7",
+          "network_backend": "openvswitch",
+          "db_schema": "5.120"
+        },
+        "cpu_info": {
+          "cpu_count": "4",
+          "socket_count": "1",
+          "vendor": "GenuineIntel",
+          "speed": "3093.038",
+          "modelname": "Intel(R) Core(TM) i3-2100 CPU @ 3.10GHz",
+          "family": "6",
+          "model": "42",
+          "stepping": "7",
+          "flags": "fpu de tsc msr pae mce cx8 apic sep mca cmov pat clflush acpi mmx fxsr sse sse2 ht syscall nx lm constant_tsc arch_perfmon rep_good nopl nonstop_tsc eagerfpu pni pclmulqdq monitor est ssse3 cx16 sse4_1 sse4_2 popcnt xsave avx hypervisor lahf_lm arat epb pln pts dtherm xsaveopt",
+          "features": "1d9ae3bf-bfebfbff-00000001-28100800",
+          "features_pv": "17c9cbf5-94b82203-2191cbf5-00000003-00000001-00000000-00000000-00000000-00000000",
+          "features_hvm": "17cbfbff-95ba2223-2993fbff-00000003-00000001-00000000-00000000-00000000-00000000"
+        },
+        "memory_total": 24493.37109375,
+        "memory_free": 21992.6015625,
+        "live": true,
+        "memory_available": 21962.97265625
+      }
+    ],
+    "url": "http://10.10.10.18:80/",
+    "description": "testing",
+    "uuid": "9e104b41-7211-2542-49ad-33b6c1958428",
+    "templates_enabled": [
+      {
+        "hvm": false,
+        "name_label": "Ubuntu Lucid Lynx 10.04 (32-bit)",
+        "os_kind": "ubuntu",
+        "ref": "OpaqueRef:bc91c4f9-5f42-6f6a-5da2-1c5e413b633c",
+        "uuid": "0e9d218d-03ef-49be-934a-dbc47c206957"
+      },
+      ...
+    ]
+  }
+]
+```
+#### Description
+List of pools, and each of them have the following keys
+
+##### `networks`
+List of all available networks in the form of their `uuid` (unique id) and `name_label` (name)
+
+##### `storage_resources`
+List of all available storage resources to create new virtual block devices on in the for of their  `uuid` (unique id) and `name_label` (name). `name_label` also contains free space Available
+
+##### `hdd_available`
+Free storage space available on this pool (in GB, float)
+
+##### `host_list`
+List of all hosts in this pool. See "host_list description" below
+
+##### `url`
+XenAPI URL (doubt we really need to expose it)
+
+##### `description`
+Pool description (human-readable)
+
+##### `uuid`
+Pool unique ID
+
+##### `templates_enabled`
+List of all templates that are available for use in installation process. This list is identical to `/tmpllist`. Template is enabled, if it has `vmemperor` tag set.
+
+
+#### `host_list` description
+`host_list` is a list with a record for each host in a pool.
+
+The record has the following fields:
+
+| Name               | Description                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `name_label`       | host name (human-readable)                                                             |
+| `resident_VMs`     | list of all refs of VMS on current host. See `ref` field in [VMList](./VMList)         |
+| `software_version` | XenServer product version (the keys are self-explanatory)                              |
+| `cpu_info`         | host CPU information (count, vendor, model, flags,...)                                 |
+| `memory_total`     | Total amount of RAM available on this host, in megabytes                               |
+| `memory_free`      | Total amount of free RAM available on this host, in megabytes                          |
+| `memory_available` | Total amount of free RAM available *for VM usage right now* on this host, in megabytes |
+| `live`             | `true` if this host is up, `false` otherwise                                           | 
