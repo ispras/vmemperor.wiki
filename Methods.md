@@ -3,8 +3,72 @@
 All methods are HTTP REST API methods taking JSON payload with specified arguments as `application/json` `Content-Type`.
 
 # Table Of Contents
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [Common Errors](#common-errors)
+    - [Required argument not given](#required-argument-not-given)
+    - [Malformed JSON](#malformed-json)
+      - [Wrong UUID](#wrong-uuid)
+- [Login](#login)
+  - [POST `/login`](#post-login)
+    - [Arguments](#arguments)
+    - [Normal response](#normal-response)
+    - [Errors](#errors)
+      - [Wrong username/password](#wrong-usernamepassword)
+    - [POST `/adminauth`](#post-adminauth)
+- [After Login](#after-login)
+  - [POST `/createvm`](#post-createvm)
+    - [Arguments](#arguments-1)
+    - [Normal response](#normal-response-1)
+  - [POST `/taskstatus`](#post-taskstatus)
+    - [Argument](#argument)
+      - [task : string](#task--string)
+    - [Normal response](#normal-response-2)
+    - [Errors](#errors-1)
+      - [Invalid task id](#invalid-task-id)
+  - [POST `/vminfo`](#post-vminfo)
+    - [Normal response](#normal-response-3)
+    - [Errors](#errors-2)
+      - [Access denied](#access-denied)
+  - [POST `/startstopvm`](#post-startstopvm)
+    - [Arguments](#arguments-2)
+    - [Normal response](#normal-response-4)
+    - [Notes](#notes)
+  - [POST `/rebootvm`](#post-rebootvm)
+    - [Arguments](#arguments-3)
+    - [Normal response](#normal-response-5)
+  - [GET `/tmpllist`](#get-tmpllist)
+    - [Normal response](#normal-response-6)
+      - [Template record fields](#template-record-fields)
+  - [GET `/poollist`](#get-poollist)
+    - [Example](#example)
+    - [Description](#description)
+      - [`networks`](#networks)
+      - [`storage_resources`](#storage_resources)
+      - [`hdd_available`](#hdd_available)
+      - [`host_list`](#host_list)
+      - [`url`](#url)
+      - [`description`](#description)
+      - [`uuid`](#uuid)
+      - [`templates_enabled`](#templates_enabled)
+    - [`host_list` description](#host_list-description)
+  - [GET `/netlist`](#get-netlist)
+    - [Example](#example-1)
+    - [Entry description](#entry-description)
+  - [GET `/isolist`](#get-isolist)
+    - [Example](#example-2)
+    - [Entry description](#entry-description-1)
+    - [Example](#example-3)
+    - [Entry description](#entry-description-2)
+  - [POST `/vnc`](#post-vnc)
+    - [Arguments](#arguments-4)
+    - [Response Example](#response-example)
+  - [WebSocket `/console`](#websocket-console)
+  - [](#)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Common Errors
 
