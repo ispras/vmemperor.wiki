@@ -2,6 +2,10 @@
 
 All methods are HTTP REST API methods taking JSON payload with specified arguments as `application/json` `Content-Type`.
 
+# Table Of Contents
+<!-- START doctoc -->
+<!-- END doctoc -->
+
 ## Common Errors
 
 #### Required argument not given
@@ -365,7 +369,7 @@ List of pools, and each of them have the following keys
 List of all available networks in the form of their `uuid` (unique id) and `name_label` (name)
 
 ##### `storage_resources`
-List of all available storage resources to create new virtual block devices on in the for of their  `uuid` (unique id) and `name_label` (name). `name_label` also contains free space Available
+List of all available storage resources (SRs, storage repositories) to create new virtual block devices on in the for of their  `uuid` (unique id) and `name_label` (name). `name_label` also contains free space Available
 
 ##### `hdd_available`
 Free storage space available on this pool (in GB, float)
@@ -400,4 +404,143 @@ The record has the following fields:
 | `memory_total`     | Total amount of RAM available on this host, in megabytes                               |
 | `memory_free`      | Total amount of free RAM available on this host, in megabytes                          |
 | `memory_available` | Total amount of free RAM available *for VM usage right now* on this host, in megabytes |
-| `live`             | `true` if this host is up, `false` otherwise                                           | 
+| `live`             | `true` if this host is up, `false` otherwise                                           |
+
+### GET `/netlist`
+List of all networks available for the user
+
+#### Example
+
+```JSON
+[
+  {
+    "PIFs": [
+      "OpaqueRef:b28b5fcc-1c55-0559-63a3-bcdb4ea71361"
+    ],
+    "VMs": [
+      "2e2f14ce-77bb-2a25-00a2-d66816321561",
+      "754ef052-1825-f54b-82db-d77ad71f7a7c"
+    ],
+    "access": [
+      {
+        "access": [
+          "all"
+        ],
+        "userid": "users/570e9a59-e3bd-42c5-87ee-d46b312dbfcb"
+      }
+    ],
+    "name_description": "",
+    "name_label": "Pool-wide network associated with eth0",
+    "other_config": {
+      "gateway": "10.10.10.254",
+      "ip_begin": "10.10.10.20",
+      "ip_disable_gw": "True",
+      "ip_end": "10.10.10.30",
+      "netmask": "255.255.255.0",
+      "vmemperor": "{\"access\": {\"SqlAlchemyAuthenticator\": {\"users/1\": [\"all\"]}, \"LDAPIspAuthenticator\": {\"users/1\": [\"all\"]}}}"
+    },
+    "ref": "OpaqueRef:e8e5bccd-f9d0-74bd-f5d5-728b57df7bcc",
+    "uuid": "920b8d47-9945-63d8-4b04-ad06c65d950a"
+  }
+]
+```
+
+#### Entry description
+`PIFs`: List of physical interfaces' `ref`'s available on this network
+
+`VMs`: List of VMs connected to this network represented through their unique IDs (`uuid`)
+
+`access`: Read [AccessRights](./AccessRights)
+
+`name_label`: Human-readable network name
+
+`network_description`: Human-readable network description
+
+`uuid`: Unique ID (used in API calls)
+
+`ref`: Unique ID for a session
+
+`other_config`: Copy of corresponding XenAPI field. See XenAPI documentation for details.
+
+### GET `/isolist`
+
+List of all ISO images available for using in virtual CDROM devices
+
+#### Example
+```JSON
+[
+  {
+    "SR": "0997d0ec-8a0b-1678-8e99-ca5754da4c9f",
+    "VMs": [],
+    "location": "systemrescuecd-x86-5.0.1.iso",
+    "name_description": "",
+    "name_label": "systemrescuecd-x86-5.0.1.iso",
+    "ref": "OpaqueRef:5dbba233-dc67-6056-ee0a-369c9401750d",
+    "uuid": "07d14688-86cd-41ce-93d8-c88f9f7a590d",
+    "virtual_size": "485711872"
+  },
+...
+]
+```
+#### Entry description
+
+| Name           | Description                                                          |
+| -------------- | -------------------------------------------------------------------- |
+| `SR`           | Storage repository (ISO image source) unique ID                      |
+| `VMs`          | `uuid`'s of VMs that have this ISO connected                         |
+| `location`     | ISO image name or device file name (for physical devices)            |
+| `name_label`   | ISO image name or device human-readable label (for physical devices) |
+| `ref`          | Unique reference for this iso for a session                          |
+| `uuid`         | ISO's unique ID. Used in `/createvm` and other API calls             |
+| `virtual_size` | Disk size in bytes                                                   |
+
+###GET `/vdilist`
+
+#### Example
+```JSON
+[
+  {
+    "SR": "88458f94-2e69-6332-423a-00eba8f2008c",
+    "VMs": [
+      "754ef052-1825-f54b-82db-d77ad71f7a7c"
+    ],
+    "access": [
+      {
+        "access": [
+          "all"
+        ],
+        "userid": "users/570e9a59-e3bd-42c5-87ee-d46b312dbfcb"
+      }
+    ],
+    "name_description": "Created by template provisioner",
+    "name_label": "0",
+    "ref": "OpaqueRef:7b0c056d-51a8-324d-3fb4-c905c7e8e3a3",
+    "uuid": "f6a0f7fc-2ecb-4351-b668-c191e4316d16",
+    "virtual_size": "8589934592"
+  },
+  ...
+]
+```
+
+#### Entry description
+
+Same as `/isolist` with `access` field according to [AccessRights](./AccessRights)
+
+
+### POST `/vnc`
+Get a VNC console WebSocket URL. The url is usable in NoVNC.
+
+#### Arguments
+`uuid` : Virtual machine UUID
+
+#### Response Example
+```
+ws://10.10.10.102:8889/console?secret=SJVib9ao4JnxfFjtaSUHfDdu0Y5flIrMSvP6WARC5I4
+```
+
+This URL is intented to use without authorization cookie. Authorization information is stored in a `secret` parameter
+
+### WebSocket `/console`
+VNC Console. Retreive URL with `/vnc` method. Use without authorization
+
+###
