@@ -34,7 +34,7 @@ These examples are intended to run with REST client, for example
     - [Errors](#errors)
       - [Wrong username/password](#wrong-usernamepassword)
     - [POST `/adminauth`](#post-adminauth)
-- [After Login](#after-login)
+    - [After Login](#after-login)
   - [POST `/createvm`](#post-createvm)
     - [Arguments](#arguments-1)
     - [Normal response](#normal-response-1)
@@ -154,6 +154,20 @@ Performs authentication using XenServer capabilities.
 
 Arguments & response identical to `/login`
 
+## For administrator only
+These methods are available only for administrators authenticated via `/adminauth`
+
+### GET `/alltemplates`
+Get all the information about all templates. The field description is available at [XenAPI website](http://xapi-project.github.io/xen-api/classes/vm.html).
+
+### POST `/turntemplate`
+Enable/disable template. If template is `enabled`, it has a `vmemperor` tag on it and shown in `/tmpllist` available for all users.
+
+### Arguments
+| Name     | Description                               | See also        |
+| -------- | ----------------------------------------- | --------------- |
+| `uuid`   | Template UUID                             | `/alltemplates` |
+| `action` | `on` to enable template, `off` to disable |                 |
 
 ## After Login
 These methods will only work with authentication cookie acquired with `/login` or `/adminauth`
