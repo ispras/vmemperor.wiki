@@ -217,7 +217,46 @@ Check status of an async task
 Unique task ID
 
 #### Normal response
-Task status response. For VM installation task, as folows:
+Depends on the type of task
+
+##### Standard (`/destroyvm`, `/startstopvm`, `/destroyvdi`, `/rebootvm`)
+1. Task is in progress
+```json
+{
+  "created": "2018-10-08T14:05:24",
+  "status": "pending",
+  "progress": 0.0 <-- could be from 0.0 to 1.0
+}
+```
+
+2. Task ended with an error
+```json
+{
+  "created": "2018-10-08T13:53:35",
+  "status": "failure",
+  "progress": 1.0,
+  "finished": "2018-10-08T13:54:56",
+  "error_info": [
+    "BOOTLOADER_FAILED", <-- error name
+    "OpaqueRef:84393a83-a638-a05e-2a93-7c6c5594b085",
+    "Could not access http://mirror.centos.org/centos/6/os/x86_64/isolinux/vmlinuz\n" <-- startup error message
+  ]
+}
+```
+
+3. Task ended successfully
+```json
+{
+  "created": "2018-10-08T13:53:35",
+  "status": "success",
+  "progress": 1.0,
+  "finished": "2018-10-08T13:54:56"
+}
+  ```
+
+
+##### VM Installation (`/createvm`)
+For VM installation task, as folows:
 ```JSON
 {
   "uuid": "VM UUID",
@@ -237,6 +276,9 @@ For example, if VM network connection has been failed, it might return something
   "message": "{\"message\": \"Failed to initialize object of type Network with UUID 920b8d47-9945-63d8-4b04-ad06c65d950: ['UUID_INVALID', 'network', '920b8d47-9945-63d8-4b04-ad06c65d950']\", \"details\": null}"
 }
 ```
+
+
+
 
 #### Errors
 ##### Invalid task id
@@ -340,7 +382,9 @@ Start or stop a VM
 |          |                                      |          |                     |
 #### Normal response
 ```JSON
-{"status": "ok"}
+{
+  "task": "<unique task ID>"
+}
 ```
 code `200`
 
@@ -357,10 +401,48 @@ Reboot a VM
 | -------- | ------------------------------------ | -------- | ------------------- |
 | `uuid`   | Virtual machine UUID                 | Yes      | [VMList](./VMList)  |
 #### Normal response
-```JSON
-{"status": "ok"}
+
+```json
+{
+  "task": "<unique task ID>"
+}
 ```
 code `200`
+
+### POST `/destroyvm`
+Destroy a VM
+
+#### Arguments
+
+| Name     | Description                          | Required | See also            |
+| -------- | ------------------------------------ | -------- | ------------------- |
+| `uuid`   | Virtual machine UUID                 | Yes      | [VMList](./VMList)  |
+#### Normal response
+
+```json
+{
+  "task": "<unique task ID>"
+}
+```
+code `200`
+
+### POST `/destroyvdi`
+Destroy a VM
+
+#### Arguments
+
+| Name   | Description | Required | See also           |
+| ------ | ----------- | -------- | ------------------ |
+| `uuid` | VDI UUID    | Yes      | [`/vdilist`](#get-vdilist) |
+#### Normal response
+
+```json
+{
+  "task": "<unique task ID>"
+}
+```
+code `200`
+
 
 ### GET `/tmpllist`
 Get template list
@@ -1053,6 +1135,8 @@ content-type: application/json
 ### POST `/attachdetachiso`
 Attach/detach ISO
 Request format is identical to `/attachdetachvdi`. To get list of all ISOs, use [`/isolist`](#get-isolist)
+
+
 
 ### GET `/playbooks`
 Get playbooks list available for execution.
