@@ -1008,7 +1008,7 @@ Attach (create a virtual device and connect to) or detach (remove virtual device
 | Name     | Type   | Description                                           | See also   |
 | -------- | ------ | ----------------------------------------------------- | ---------- |
 | `uuid`   | string | VM UUID                                               | `/vmlist`  |
-| `net`    | string | Network UUID                                              | `/netlist` |
+| `net`    | string | Network UUID                                          | `/netlist` |
 | `action` | string | `attach` or `detach` depending on what you need to do |            |
 
 ### POST `/attachdetachvdi`

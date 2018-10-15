@@ -131,7 +131,16 @@ Guest agent metrics' unique ID
 Installation time
 
 ## memory_actual: int
-Actual RAM memory usage, in kilobytes
+Actual RAM memory usage, in bytes
+
+## memory_static_min, memory_static_max, memory_dynamic_min, memory_dynamic_max : int
+Minimum/maximum memory usage allowed, in bytes. `static` fields are hard restrictions whereas `dynamic` are soft restrictions
+
+## VCPUs_at_startup: int
+Number of virtual CPUs available at VM start
+
+## VCPUs_max: int
+Hard limit of maximum number of VCPUs for this machine
 
 ## metrics: string
 Performance metrics' unique ID
