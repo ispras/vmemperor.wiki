@@ -1,1 +1,6 @@
-Welcome to the vmemperor wiki!
+# Quick start
+## Ubuntu
+Newer releases of Ubuntu are installed using HVM mode. You can't use HVM mode with autoinstallation since it does not allow passing arguments to Linux kernel. You should copy a template named `Ubuntu Precise Pangolin 12.04 (64-bit)` to a new template and adjust settings as written [here](./XenServerTemplates). Then you can proceed to automated installation
+
+# API
+View information about [GraphQL API](./GraphQLAPI)
