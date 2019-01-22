@@ -4,3 +4,7 @@ Newer releases of Ubuntu are installed using HVM mode. You can't use HVM mode wi
 
 # API
 View information about [GraphQL API](./GraphQLAPI)
+
+# Before merging into master, backport the following
+
+### Don't mount Xen Tools ISO when another ISO is mounted, hence manual install
