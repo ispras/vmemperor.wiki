@@ -7,4 +7,4 @@ View information about [GraphQL API](./GraphQLAPI)
 
 # Before merging into master, backport the following
 
-### Don't mount Xen Tools ISO when another ISO is mounted, hence manual install
+### [Don't mount Xen Tools ISO when another ISO is mounted, hence manual install](https://github.com/pashazz/vmemperor/commit/9fe4ecb44e1a4318923e9962bc144986a11c3786)
