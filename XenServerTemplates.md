@@ -13,10 +13,11 @@ In order to benefit from auto-installation features, you must either:
 - have a template with `reference-label` set (this requirement is satisfied in all XenServer installations)
 - or set `os_kind` manually to either `ubuntu`, `debian` or `centos`
 
+
 ## Setting os_kind
 ### debian-based systems
 
-1. Copy your existing PV installation template and add `os_kind` field to `other-config`. Set it to `ubuntu` or `debian` depending on your distro:
+1. Copy your existing PV installation template (e.g. Ubuntu Precise) and add `os_kind` field to `other-config`. Set it to `ubuntu` or `debian` depending on your distro:
 ```bash
 xe template-param-set uuid=your_uuid other-config:os_kind=ubuntu
 ```
@@ -24,6 +25,12 @@ xe template-param-set uuid=your_uuid other-config:os_kind=ubuntu
 ```bash
 xe template-param-set uuid=your_uuid other-config:debian-release=bionic
 ```
+
+3. Set `platform:viridian=false`:
+```bash
+xe template-param-set uuid=your_uuid platform:viridian=false
+```
+
 ### CentOS
 TODO
 
