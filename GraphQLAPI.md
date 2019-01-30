@@ -1,5 +1,5 @@
 # GraphQL API
-The API is self-documented, you can view it in GraphiQL  via `/graphql/graphiql/`
+The API is self-documented, you can view it in GraphiQL  via `/graphiql/`, or view API graph via `/voyager`
 
 Below are some examples
 
