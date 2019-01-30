@@ -3,6 +3,38 @@ The API is self-documented, you can view it in GraphiQL  via `/graphiql/`, or vi
 
 Below are some examples
 
+# Subscriptions
+Subscriptions are available via `/subscriptions`, authentication is done via following payload:
+```json
+{
+"authToken": "'user' cookie set by server"
+}
+```
+
+Authentication example (via Apollo's WebSocketLink):
+```js
+
+import { WebSocketLink } from 'apollo-link-ws';
+
+function getCookie(name) {
+  function escape(s) { return s.replace(/([.*+?\^${}()|\[\]\/\\])/g, '\\$1'); }
+  const match = document.cookie.match(RegExp('(?:^|;\\s*)' + escape(name) + '=([^;]*)'));
+  return match ? match[1] : null;
+}
+
+
+// Create a WebSocket link:
+const wsLink = new WebSocketLink({
+  uri: `ws://localhost:3000/api/subscriptions`,
+  options: {
+    reconnect: true,
+    connectionParams: {
+      authToken: getCookie('user'),
+    }
+  }
+});
+
+```
 ## Examples
 ### Query about all VMs available for user
 
