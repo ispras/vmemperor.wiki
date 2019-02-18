@@ -15,6 +15,7 @@ In order to benefit from auto-installation features, you must either:
 
 
 ## Setting os_kind
+
 ### debian-based systems
 
 1. Copy your existing PV installation template (e.g. Ubuntu Precise) and add `os_kind` field to `other-config`. Set it to `ubuntu` or `debian` depending on your distro:
@@ -25,16 +26,27 @@ xe template-param-set uuid=your_uuid other-config:os_kind=ubuntu
 ```bash
 xe template-param-set uuid=your_uuid other-config:debian-release=bionic
 ```
+3. Proceed to [Common Steps](#Common-Steps)
 
-3. Set `platform:viridian=false`:
+
+### CentOS
+1. Copy your existing PV installation template (e.g. `CentOS 6 (64-bit)`) and add `os_kind` field to `other-config`. For CentOS 7:
+
+```
+xe template-param-set other-config:os_kind='centos 7' uuid=your_uuid
+```
+
+2. Proceed to [Common Steps](#Common-Steps)
+
+### Common Steps
+1. Set `platform:viridian=false`:
 ```bash
 xe template-param-set uuid=your_uuid platform:viridian=false
 ```
+Otherwise (oddly enough) XenCenter thinks that your template's  OS is Windows
 
-### CentOS
-TODO
 
 ## Enabling templates
-In order to make template seen by VMEmperor users, you must set `vmemperor` tag. You can do it in XenCenter:
+In order to make template seen by VMEmperor users (not **root**), you must set `vmemperor` tag. You can do it in XenCenter:
 
 Right-click on a template -> Properties -> General -> Tags -> Edit tags... -> input "vmemperor" -> Create -> Check the checkbox.
