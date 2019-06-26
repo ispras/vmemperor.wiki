@@ -33,3 +33,30 @@ Consult Docker Compose documentation for details.
 
 ## Usage
 See [Quick Start](./Quickstart)
+
+## Development
+
+### backend
+We use Python 3 - Tornado for backend,  RethinkDB for caching data and providing real-time data updates.
+It is available in `/backend`
+
+#### API
+
+We use [REST](./Methods) for authentication API and [GraphQL](./GraphQLAPI) for other means.
+
+We use WebSockets to provide VNC via RFB and Ansible output updates.
+
+
+### frontend
+We use  TypeScript with React.js for frontend.
+It is available in `/frontend`
+
+Frontend expects backend to be running on `localhost:8889`.
+
+### Host / VM usage data
+
+We use InfluxDB for storing host usage data.
+
+The data is imported from XenAPI via a client written in Java available in `/xenservertoinflux`.
+
+The data then presented via Grafana scripted dashboards available in `/configs/grafana`.

@@ -1,7 +1,32 @@
 # GraphQL API
-The API is self-documented, you can view it in GraphiQL  via `/graphiql/`, or view API graph via `/voyager`
+The API is self-documented, you can view it in GraphiQL  via `/api/graphiql/`, or view API graph via `/voyager`.
 
-Below are some examples
+## Implementation details
+You are advised to read the [GraphQL intro](https://graphql.org/learn/).
+
+
+* the field names are expressed in snake_case in python code but they become camelCase in GraphQL API. So a field named `nameLabel` is expressed as `name_label` in python code.
+* the type names for GraphQL *output types* start with G if there is a corresponding XenAPI class. So an output type for `VM` is `GVM`.
+* the type names for GraphQL *input types* end with Input. So an input for VM is `VMInput`.
+
+The directory structure in the source code is as follows:
+```
+/backend/handlers/graphql:
+root.py - the definitions of Query, Mutation and Subscription.
+graphql_handler.py - the defintions of GraphQL handlers and GraphQL context used in this API
+interfaces/ - graphql interfaces
+graphene_with_flags/ - a modified Graphene schema with support for enums acting as graphene_with_flags
+mutation_utils/ - helpers for executing mutations
+mutations/ - mutations for each API class
+resolvers/ - query resolvers for each API class
+types/base - basic GraphQL types
+types/input - GraphQL input types
+types/ - GraphQL output types
+utils/ - various GraphQL generators
+utils/querybuilder/: a RethinkDB query builder that uses
+
+```
+# [Mutations](./Mutations)
 
 # Subscriptions
 Subscriptions are available via `/subscriptions`, authentication is done via following payload:
