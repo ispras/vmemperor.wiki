@@ -1,19 +1,9 @@
 # VMEmperor Ansible Playbook Configuration
 
 
-## Prerequisites
-In order to use an Ansible playbook, you must
+Put your Ansible playbooks in your Ansible playbook location (default: `./ansible`), one playbook per one subdirectory.
 
-1. Configure `ansible_dir` parameter in the config file: set it to your location of Ansible playbooks (default: ``./ansible`)
-2. Configure `ansible_logs` parameter in the config file: set it to your desired location of Ansible playbooks execution logs (default: `./ansible_logs`). You can view stdout output there
-3. Generate a SSH key for Ansible if not done before. If you use VMEmperor auto-installation, this key will be authorized in a VM
-4. Specify pubkey location in `ansible_pubkey` parameter in a config file
-5. (Optional) Set `ansible_playbook` parameter to the path to `ansible-playbook` binary if you use custom Ansible distribution
-
-
-After that, put your Ansible playbooks in your `ansible_dir` location, one playbook per one subdirectory.
-
-In each of Ansible playbook subdirectories you should create a file in YAML format named `vmemperor.conf`. An example is provided in VMEmperor distribution, directory `ansible/wordpress-nginx`
+In each of Ansible playbook subdirectories you should create a file in YAML format named `vmemperor.conf`. An example is provided in VMEmperor distribution in  `ansible/wordpress-nginx`
 
 ## `vmemperor.conf` parameters
 

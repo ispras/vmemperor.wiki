@@ -1,46 +1,26 @@
 # Access rights (capabilities)
-##enum of strings
+Each XenServer infrastructure object is associated with a set of "access rights" that determine if an user of a system can perform a certain mutation with it.
+They are located in the `other_config field` under `vmemperor` key. The structure is as follows:
 
-### launch
-#### available methods
-- start/stop VM
-- get VM info
-- see install status
-- get VNC console
-
-### attach
-#### available methods
-- attach/detach iso
-
-
-### destroy
-#### available actions
-- destroy vm
-
-### all
-user can do everything with a VM
-
-## Access entry example
 ```json
-   "access": [
-      {
-        "access": [
-          "all"
-        ],
-        "userid": "users/570e9a59-e3bd-42c5-87ee-d46b312dbfcb"
-      }
-    ]
+{"access":
+  {"AUTHENTICATOR_NAME":
+     {"USER_ID1": ["action1", "action2", "action3"],
+      "USER_ID2": ["ALL"],
+      ...
+     }
+  }
+}    
 ```
 
-`access` entry is a list of dicts, each of those has two keys:
+Here, `AUTHENTICATOR_NAME` is taken from current authenticator's class name,
+`USER_ID1` and `USER_ID2` are user identifiers.
 
-`access`: list of granted rights (capabilities)
-`userid`: User or group ID. User ID starts with `users/<USER ID>`, group ID starts with `groups/<GROUP ID>`
+A user identifier starts with `users/` if it's an user, and with `groups/` if it's a group. (This is done for compatibility with authentication systems where a collision between user name and group name is possible). After that, an ID retrieved from an external authentication system is located.
+
+`action1`, `action2`, `action3`, are actions that describe mutations possible for user to execute on this object.
+`ALL` is a special action that allows a user to execute every mutation on an object.
+
 
 ## See also
-`ACLXenObject.check_access` on access checking
-`VMAbstractHandler` on VM methods handling
-
-
-## Todo
-Make quotas akin to access rights
+`ACLXenObject.check_access` (Python code) on access checking

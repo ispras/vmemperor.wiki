@@ -1,11 +1,35 @@
-# Quick start
-## Ubuntu
-Newer releases of Ubuntu (from 12.10 onwards) are intended to be  installed using HVM mode. You can't use HVM mode with autoinstallation since it does not allow passing arguments to Linux kernel. You should copy a template named `Ubuntu Precise Pangolin 12.04 (64-bit)` to a new template and adjust settings as written [here](./XenServerTemplates). Then you can proceed to automated installation
+# Deployment
+## Prerequisites
 
-## CentOS
+VMEmperor is supposed to be installed as a group of microservices using Docker Compose. Install Docker Compose prior to deployment process.
 
-### Only CentOS 7 is supported as auto-installation target! CentOS 6 must be installed manually
-Newer releases of CentOS (from 7 onwards) are installed using HVM mode. You can't use HVM mode with autoinstallation since it does not allow passing arguments to Linux kernel. You should copy a template named `CentOS 6 (64-bit)` to a new template and adjust settings as written [here](./XenServerTemplates). Then you can proceed to automated installation
+## Configuration
 
-# API
-View information about [GraphQL API](./GraphQLAPI)
+The main configuration file is located in `configs/config.ini`. These are the important fields that are required to be changed:
+
+| Name               | Description                                                                                                                                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `debug`            | `False` in production environments                                                                                                                                                                                                      |
+| `username`         | Your XenServer username (usually `root`). Administrator account is required                                                                                                                                                             |
+| `password`         | XenServer password                                                                                                                                                                                                                      |
+| `vmemperor_host`   | Hostname of the host used by VMEmperor or **an IP that is accessible from the VMs** (for auto installation scenarios)                                                                                                                   |
+| `authenticator`    | One of the [authenticator](./AuthenticatorDevelopment) classes. This setting represent a file name in `backend/auth` directory                                                                                                                                        |
+| `ansible_pubkey`   | Container path to a pubkey used for executing [Ansible](/Ansible)                                                                                                                                                                                 |
+| `ansible_networks` | A list of UUIDs of networks that represent physical networks accessed by your VMEmperor installation. This is used for determining an IP of a VM when `ansible-playbook` (always installed alongside VMEmperor) is executing a playbook |
+| `logging`          | Python loglevel for logger|                                                                                           
+## Deployment
+
+On a target machine, install Docker Compose and run from a project directory:
+`docker-compose up -d`
+
+This command sets up the infrastructure, binds port 80 to a web interface and port `vmemperor_port` to a VMEmperor backend.
+
+### Updates
+
+After updating the git repository, run `docker-compose build` to rebuild the services and `docker-compose restart` to restart.
+
+Consult Docker Compose documentation for details.
+
+
+## Usage
+See [Quick Start](./Quickstart)
