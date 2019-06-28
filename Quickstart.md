@@ -37,5 +37,5 @@ Moreover, you'll need a *VMEmperor public key*[*](#*) authorized on the virtual 
 
 
 ___
-####\*
+#### \*
 see  [`/configs/config.ini` `ansible_pubkey` setting](./Home#Configuration)
