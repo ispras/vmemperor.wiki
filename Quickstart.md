@@ -26,9 +26,16 @@ The table consists of four self-descriptive columns. IPs will be shown if the VM
 
 You can open VM properties screen by double-clicking on a table row. Here you can do all sorts of actions with the VM. To rename or edit description double-click on the corresponding label.
 
+
+## Running Playbooks
+
+
 Here, you can run **playbooks** but you need to have an IP detected to do it (will be shown on the right pane).
 
-Moreover, you'll need a *VMEmperor public key** authorized on the virtual machine. If you used VMEmperor auto installation feature, that'd be added for you, but otherwise add it to your VM manually (or ask your administrator to do it).
+Moreover, you'll need a *VMEmperor public key*[*](#*) authorized on the virtual machine. If you used VMEmperor auto installation feature, that'd be added for you, but otherwise add it to your VM manually (or ask your administrator to do it).
+
+
 
 ___
-\* - see  [`/configs/config.ini`](./Home#Configuration) 
+######\*
+see  [`/configs/config.ini` `ansible_pubkey` setting](./Home#Configuration)
