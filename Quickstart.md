@@ -3,3 +3,32 @@
 There's no quota restrictions for users by default but you can set it. To do that, press **Quotas** on the header pane:
 
 ![image.5CLB4Z](./assets/image.5CLB4Z.png)
+
+Start typing the username in the combobox in the form opened:
+![image.OYL13Z](./assets/image.OYL13Z.png)
+
+If you choose **any**, you'd be editing a public quota - a quota on resources visible for everyone as **any** is a special group that everyone is a member of.
+
+![image.ZPO63Z](/assets/image.ZPO63Z.png)
+
+You can set restrictions on VM count,  total VDI size, total RAM size and VCPU count (the latter two quotas are counted off the running and paused VMs only).
+
+# Selecting VMs for performing actions
+
+When an administrator logs into a VMEmperor instance with their password they have access to every resource available on the server (thus on the first login they'll see the existing VMs, if created; though no info on who created them is saved)
+![image.327F4Z](./assets/image.327F4Z.png)
+
+Buttons on the top left are corresponding to the "Start", "Stop", "Pause", "Suspend" and "Change access rights" actions respectively.
+The table consists of four self-descriptive columns. IPs will be shown if the VM has Xen Guest Additions installed.
+
+# View properties of the VM
+![image.WOX33Z](./assets/image.WOX33Z.png)
+
+You can open VM properties screen by double-clicking on a table row. Here you can do all sorts of actions with the VM. To rename or edit description double-click on the corresponding label.
+
+Here, you can run **playbooks** but you need to have an IP detected to do it (will be shown on the right pane).
+
+Moreover, you'll need a *VMEmperor public key** authorized on the virtual machine. If you used VMEmperor auto installation feature, that'd be added for you, but otherwise add it to your VM manually (or ask your administrator to do it).
+
+___
+\* - see  [`/configs/config.ini`](./Home#Configuration) 
