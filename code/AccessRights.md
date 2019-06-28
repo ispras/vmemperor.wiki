@@ -20,7 +20,14 @@ A user identifier starts with `users/` if it's an user, and with `groups/` if it
 
 `action1`, `action2`, `action3`, are actions that describe mutations possible for user to execute on this object.
 `ALL` is a special action that allows a user to execute every mutation on an object.
+## Types of Users on Possessing Resources
 
+| Type             | Description                                                                |
+|:---------------- |:-------------------------------------------------------------------------- |
+| **regular user** | Has been granted a limited number of actions ("USER_ID1" in example above) |
+| **owner**        | Can perform any action, set **main owner**, can't *reset* **main_owner**   |
+| **main owner**   | One of owners against whom the quota is calculated                         |
+| **administrator**                 |                  Owner of everything, can reset **main owner** (i.e. strip the resource of any quotes by setting it to **None**)                                                          |
 
 ## See also
 `ACLXenObject.check_access` (Python code) on access checking
