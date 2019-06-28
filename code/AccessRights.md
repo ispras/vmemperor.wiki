@@ -1,4 +1,4 @@
-# Access rights (capabilities)
+# Access rights (capabilities) overview
 Each XenServer infrastructure object is associated with a set of "access rights" that determine if an user of a system can perform a certain mutation with it.
 They are located in the `other_config field` under `vmemperor` key. The structure is as follows:
 
@@ -31,3 +31,36 @@ A user identifier starts with `users/` if it's an user, and with `groups/` if it
 
 ## See also
 `ACLXenObject.check_access` (Python code) on access checking
+
+# Actions on all objects
+
+| Name    | Description                             |
+|:------- |:--------------------------------------- |
+| destroy | Delete an object                        |
+| rename  | change name or description of an object |
+
+# Actions on VMs and Templates
+## Actions on both
+
+| Name                   | Description                                                                   |
+|:---------------------- |:----------------------------------------------------------------------------- |
+| changing_memory_limits | Change RAM settings                                                           |
+| change_VCPUs           | Change VCPU settings                                                          |
+| change_domain_type     | Change Xen domain type (dubbed as **VM virtualization mode** in the frontend) |
+
+## Actions on VM
+| Name            | Variations                    | Description                                                                                                                                       |
+|:--------------- |:----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| shutdown        | hard_shutdown, clean_shutdown | VM shutdown (hard, clean). [Overview](./Quickstart#Overview_tab) screen performs `hard_shutdown`; [VM List](./Quickstart#VMs) performs `shutdown` |
+| suspend         |                               | VM suspend                                                                                                                                        |
+| resume          |                               | Resume after a `suspend`                                                                                                                          |
+| reboot          | hard_reboot, clean_reboot     | VM reboot (hard, clean). [Overview](./Quickstart#Overview_tab) screen performs `hard_reboot`; [VM List](./Quickstart#VMs) performs `reboot`       |
+| pause           |                               | Pause a VM                                                                                                                                        |
+| unpause         |                               | Unpause a VM                                                                                                                                      |
+| start           |                               | Start a VM                                                                                                                                        |
+| snapshot        |                               | Make a snapshot                                                                                                                                   |
+| revert          |                               | Revert a snapshot                                                                                                                                 |
+| launch_playbook |                               | Launch a playbook on this VM                                                                                                                      |
+| VNC             |                               | View VNC (Remote desktop)                                                                                                                         |
+| attach_network  |                               | Attach a network                                                                                                                                  |
+| attach_vdi      |                               | Attach a disk                                                                                                                                                  |
