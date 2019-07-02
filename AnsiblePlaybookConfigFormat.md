@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-#Table of Contents
+# Table of Contents
 
 - [VMEmperor Ansible Playbook Configuration](#vmemperor-ansible-playbook-configuration)
   - [`vmemperor.conf` parameters](#vmemperorconf-parameters)

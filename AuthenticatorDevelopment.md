@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-#Table of Contents
+# Table of Contents
 
 - [How to make a pluggable authenticator](#how-to-make-a-pluggable-authenticator)
   - [Where to put an authenticator](#where-to-put-an-authenticator)
