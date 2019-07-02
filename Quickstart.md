@@ -71,7 +71,7 @@ Moreover, you'll need a *VMEmperor public key[<sup>1</sup>](#1) authorized on th
 
 Here, a [**main owner**](./AccessRights#Types_of_Users_on_Possessing_Resources) is a user against whom the quota is calculated. Mind you, the quota on disk usage is calculated against VDI objects so you need to go to Storage tab to change disk owners. Only administrator and owners can change main owner.
 
-Here you can change Xen domain type, # of VCPUs at startup, Maximum number of VCPUs (this number is relevant for [Quota](#Quota_Setup)) and RAM settings. Here, static maximum is relevant for RAM [Quota](#Quota_Setup).
+Here you can change Xen domain type, # of VCPUs at startup, Maximum number of VCPUs (this number is relevant for [Quota](#Quota-Setup)) and RAM settings. Here, static maximum is relevant for RAM [Quota](#Quota-Setup).
 
 Cores per socket setting allows to make multicore multiprocessor configurations. If you have 4 VCPUs and 2 cores per socket, it means that the configuration is 2 dual-core processors.
 
@@ -188,7 +188,7 @@ Click **Create** to begin installation process. The create button will be substi
 ![Go back](./assets/goback.png)
 Here you can click **Go back & create another VM** and create another VM (in fact, bring the **Create** button back) or click **View installation progress** to view if there are any errors with your VM installation. If you've exceeded the quota, it'd be reflected there.
 
-If there is no errors, you can go to  [VM settings](./#View_properties_of_a_VM) as well as template settings   from there (click on **VM** or a VM name underneath):
+If there is no errors, you can go to  [VM settings](./#View-properties-of-a-VM) as well as template settings   from there (click on **VM** or a VM name underneath):
 ![Install progress](./assets/installprogress.png)
 
 

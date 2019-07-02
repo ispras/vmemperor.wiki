@@ -69,10 +69,10 @@ A user identifier starts with `users/` if it's an user, and with `groups/` if it
 ## Actions on VM
 | Name            | Variations                    | Description                                                                                                                                       |
 |:--------------- |:----------------------------- | ------------------------------------------------ |
-| shutdown        | hard_shutdown, clean_shutdown | VM shutdown (hard, clean). [Overview](./Quickstart#Overview_tab) screen performs `hard_shutdown`; [VM List](./Quickstart#VMs) performs `shutdown` |
+| shutdown        | hard_shutdown, clean_shutdown | VM shutdown (hard, clean). [Overview](./Quickstart#Overview-tab) screen performs `hard_shutdown`; [VM List](./Quickstart#VMs) performs `shutdown` |
 | suspend         |                               | VM suspend                                                                                                                                        |
 | resume          |                               | Resume after a `suspend`                                                                                                                          |
-| reboot          | hard_reboot, clean_reboot     | VM reboot (hard, clean). [Overview](./Quickstart#Overview_tab) screen performs `hard_reboot`; [VM List](./Quickstart#VMs) performs `reboot`       |
+| reboot          | hard_reboot, clean_reboot     | VM reboot (hard, clean). [Overview](./Quickstart#Overview-tab) screen performs `hard_reboot`; [VM List](./Quickstart#VMs) performs `reboot`       |
 | pause           |                               | Pause a VM                                                                                                                                        |
 | unpause         |                               | Unpause a VM                                                                                                                                      |
 | start           |                               | Start a VM                                                                                                                                        |

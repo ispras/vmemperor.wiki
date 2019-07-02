@@ -57,7 +57,7 @@ input VMInput {
 
 Each field in the input object type corresponds with one mutation method.
 
-A *mutation method* is represented by MutationMethod class that takes a tuple of a *setter function* and a *validation function* and associated [**access action**](./AccessRights). A set of mutation methods represents a **edit mutation** where each field of an input is handled by its own mutationmethod
+A *mutation method* is represented by MutationMethod class that takes a tuple of a *setter function* and a *validation function* and associated [**access action**](./AccessRights). A set of mutation methods represents a **edit mutation** where each field of an input is handled by its own `mutationmethod`
 
 ## Asynchronous Mutations
 
