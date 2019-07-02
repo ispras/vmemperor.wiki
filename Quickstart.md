@@ -3,7 +3,6 @@
 # Table of Contents
 
 - [Quota Setup](#quota-setup)
-    - [NB: If a user can't perform an action, be sure that it is granted to them. Check Access Rights to see action list.](#nb-if-a-user-cant-perform-an-action-be-sure-that-it-is-granted-to-them-check-access-rights-to-see-action-list)
 - [VMs](#vms)
 - [View properties of a VM](#view-properties-of-a-vm)
   - [Overview tab](#overview-tab)
@@ -39,7 +38,7 @@ If you choose **any**, you'd be editing a public quota - a quota on resources vi
 
 You can set restrictions on VM count,  total VDI size, total RAM size and VCPU count (the latter two quotas are counted off the running and paused VMs only).
 
-### NB: If a user can't perform an action, be sure that it is granted to them. Check [Access Rights](./AccessRights) to see action list.
+**NB: If a user can't perform an action, be sure that it is granted to them. Check [Access Rights](./AccessRights) to see action list.**
 
 # VMs
 
@@ -169,8 +168,11 @@ You have two options on installation method: **manual** (default) and **unattend
 ![image.QV573Z](./assets/image.QV573Z.png)
 
 **NB: Templates with *create_vm* action granted are listed here exclusively**
+
 **NB: Storage repositories with *create_vdi* action granted are listed here exclusively**
+
 **NB: ISO images with *plug* action granted and their respective storage repository currently attached are listed here exclusively**
+
 **NB: Networks with *attaching* action granted are listed here exclusively**
 
 Once you check "Unattended installation" checkbox, you'll be prompted to input user credentials and network settings:
@@ -198,14 +200,14 @@ see  [`/configs/config.ini` `ansible_pubkey` setting](./Home#Configuration)
 
 # View History of Events
 To view history of events, click on "History" on the header pane:
-![image.G7MG4Z](/assets/image.G7MG4Z.png)
+![image.G7MG4Z](./assets/image.G7MG4Z.png)
 
 Here you can choose a date range of events you'd wish to look into - press the right gray button:
-![image.W3KA4Z](/assets/image.W3KA4Z.png)
+![image.W3KA4Z](./assets/image.W3KA4Z.png)
 
 A calendar will be opened:
 
-![image.SMZV3Z](/assets/image.SMZV3Z.png)
+![image.SMZV3Z](./assets/image.SMZV3Z.png)
 
 Also you can press **Show live events** to stay tuned on the events currently occurring on a server.
 
