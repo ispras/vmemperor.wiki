@@ -1,3 +1,24 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [VMEmperor Ansible Playbook Configuration](#vmemperor-ansible-playbook-configuration)
+  - [`vmemperor.conf` parameters](#vmemperorconf-parameters)
+    - [name (string)](#name-string)
+    - [description (string)](#description-string)
+    - [playbook (string)](#playbook-string)
+    - [inventory (string; optional)](#inventory-string-optional)
+    - [requires (dictionary, optional)](#requires-dictionary-optional)
+    - [variables (dictionary, optional)](#variables-dictionary-optional)
+      - [Keys](#keys)
+      - [Value structure](#value-structure)
+      - [Variable types](#variable-types)
+      - [type `option`](#type-option)
+      - [`options` keys' values](#options-keys-values)
+  - [`vmemperor.conf` Example](#vmemperorconf-example)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # VMEmperor Ansible Playbook Configuration
 
 

@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [How to make a pluggable authenticator](#how-to-make-a-pluggable-authenticator)
+  - [Where to put an authenticator](#where-to-put-an-authenticator)
+  - [Minimal working example](#minimal-working-example)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # How to make a pluggable authenticator
 
 1. Create a class derived from `BasicAuthenticator` from file `backend/authentication.py`

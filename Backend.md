@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [FS structure](#fs-structure)
+- [A diagram of concurrently running threads](#a-diagram-of-concurrently-running-threads)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # FS structure
 ```
 /backend/:

@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [Deployment](#deployment)
+  - [Prerequisites](#prerequisites)
+  - [Configuration](#configuration)
+  - [Deployment](#deployment-1)
+    - [Updates](#updates)
+  - [Usage](#usage)
+  - [Development](#development)
+    - [backend](#backend)
+      - [API](#api)
+    - [frontend](#frontend)
+    - [Host / VM usage data](#host--vm-usage-data)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Deployment
 ## Prerequisites
 

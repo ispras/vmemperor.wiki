@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [How Mutations Work](#how-mutations-work)
+  - [Asynchronous Mutations](#asynchronous-mutations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # How Mutations Work
 
 A Mutation is a GraphQL request that is supposed to have a side effect.
@@ -52,9 +61,10 @@ A *mutation method* is represented by MutationMethod class that takes a tuple of
 
 ## Asynchronous Mutations
 
+
 Asynchronous mutations generally call asynchronous XenAPI  methods.
 
-Such methods are supposed to be called with `AsyncMutationMethod.call` static method (see documentation in code)
+Such methods are supposed to be called with `AsyncMutationMethod.call` static method (see documentation in code - `backend/handlers/graphql/mutation_utils/asyncmutationmethod.py`)
 
 An asynchronous mutation takes in a `ref` - object ID (see `vm_suspend`) and sometimes other arguments (see `vm_start`)
 

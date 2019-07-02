@@ -1,3 +1,21 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [Access rights (capabilities) overview](#access-rights-capabilities-overview)
+  - [Types of Users on Possessing Resources](#types-of-users-on-possessing-resources)
+  - [See also](#see-also)
+- [Actions on all objects](#actions-on-all-objects)
+- [Actions on VMs and Templates](#actions-on-vms-and-templates)
+  - [Actions on both](#actions-on-both)
+  - [Actions on VM](#actions-on-vm)
+  - [Actions on Template](#actions-on-template)
+- [Actions on VDI](#actions-on-vdi)
+- [Actions on Networks](#actions-on-networks)
+- [Actions on SRs](#actions-on-srs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Access rights (capabilities) overview
 Each XenServer infrastructure object is associated with a set of "access rights" that determine if an user of a system can perform a certain mutation with it.
 They are located in the `other_config field` under `vmemperor` key. The structure is as follows:
@@ -50,7 +68,7 @@ A user identifier starts with `users/` if it's an user, and with `groups/` if it
 
 ## Actions on VM
 | Name            | Variations                    | Description                                                                                                                                       |
-|:--------------- |:----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+|:--------------- |:----------------------------- | ------------------------------------------------ |
 | shutdown        | hard_shutdown, clean_shutdown | VM shutdown (hard, clean). [Overview](./Quickstart#Overview_tab) screen performs `hard_shutdown`; [VM List](./Quickstart#VMs) performs `shutdown` |
 | suspend         |                               | VM suspend                                                                                                                                        |
 | resume          |                               | Resume after a `suspend`                                                                                                                          |
@@ -64,3 +82,25 @@ A user identifier starts with `users/` if it's an user, and with `groups/` if it
 | VNC             |                               | View VNC (Remote desktop)                                                                                                                         |
 | attach_network  |                               | Attach a network                                                                                                                                  |
 | attach_vdi      |                               | Attach a disk                                                                                                                                                  |
+
+## Actions on Template
+| Name                      | Description                                                   |
+|:------------------------- |:------------------------------------------------------------- |
+| change_install_os_options | Change automatic install options (Distribution, version, etc) |
+| **create_vm**             | Create a VM with this template                                |
+| clone                     | Clone this template                                           |
+
+# Actions on VDI
+| Name | Description                                                    |
+|:---- |:-------------------------------------------------------------- |
+| **plug** | Connect a VDI onto any VM user has an **attach_vdi** action granted on|
+
+# Actions on Networks
+| Name      | Description                                                                    |
+|:--------- |:------------------------------------------------------------------------------ |
+| **attaching** | Connect a network onto any VM user has an **attach_network** action granted on |
+
+# Actions on SRs
+| Name       | Description                     |
+| ---------- | ------------------------------- |
+| **vdi_create** | User can create VDIs on this SR |

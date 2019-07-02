@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+#Table of Contents
+
+- [GraphQL API](#graphql-api)
+  - [Implementation details](#implementation-details)
+- [Mutations](#mutations)
+- [Subscriptions](#subscriptions)
+  - [Examples](#examples)
+    - [Query about all VMs available for user](#query-about-all-vms-available-for-user)
+      - [Input](#input)
+      - [Output](#output)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # GraphQL API
 The API is self-documented, you can view it in GraphiQL  via `/api/graphiql/`, or view API graph via `/voyager`.
 
