@@ -161,7 +161,7 @@ Press **Create VM** on the header pane. The following screen will be opened:
 Here you can see Xen software version info and some stats, updated in realtime. Press **Create VM** to open the following screen:
 ![image.B5F03Z](./assets/image.B5F03Z.png)
 
-Here you'll be prompted to choose a [**main owner**](./AccessRights#types-of-Users-on-Possessing-Resources) of both the new VM and VDI. Once you choose a pool, the form will extend and you'll be prompted to set **Template**, **Storage repository**, **Network**, and **VM name and description**:
+Here you'll be prompted to choose a [**main owner**](./AccessRights#types-of-users-on-Possessing-Resources) of both the new VM and VDI. Once you choose a pool, the form will extend and you'll be prompted to set **Template**, **Storage repository**, **Network**, and **VM name and description**:
 ![image.FAU83Z](./assets/image.FAU83Z.png)
 
 You have two options on installation method: **manual** (default) and **unattended**. If the template you've chosen supports **auto-installations** (i.e. unattended, coloured *green* in [Templates List](#Templates), then the "Unattended installation" checkbox becomes active:
