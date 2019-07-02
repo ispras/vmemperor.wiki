@@ -1,14 +1,3 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-# Table of Contents
-
-- [Ansible playbooks](#ansible-playbooks)
-  - [Prerequisites](#prerequisites)
-  - [Preparing playbooks](#preparing-playbooks)
-  - [Ansible user](#ansible-user)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 # Ansible playbooks
 
 ## Prerequisites
@@ -25,4 +14,18 @@ Supply a `vmemperor.conf` file with each playbook as described [here](./AnsibleP
 
 ## Ansible user
 
-If you use VMEmperor to install a VM with unattended installation, it'll authorize VMEmperor 
+If you use VMEmperor to install a VM with unattended installation, it'll authorize VMEmperor's [`ansible_pubkey`](./Home#Configuration) to access user you've created.
+The ansible playbook will run under this user and it can be assumed that the user has a no-password `sudo` access.
+ You can change the user name by editing `other_config` field of a desired VM with a tool like `xe` on a Xen Server:
+
+### Get user
+```
+xe vm-param-get uuid=YOUR_UUID  param-name=other-config:first_user
+```
+If there's no such user, then `root` is assumed.
+
+### Set user
+**NB: You should make the user "USERNAME" a sudoer with no password required**
+```
+ xe vm-param-set uuid=YOUR_UUID other-config:first_user=USERNAME
+```

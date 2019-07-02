@@ -34,7 +34,7 @@ Start typing the username in the combobox in the form opened:
 
 If you choose **any**, you'd be editing a public quota - a quota on resources visible for everyone as **any** is a special group that everyone is a member of.
 
-![image.ZPO63Z](/assets/image.ZPO63Z.png)
+![image.ZPO63Z](./assets/image.ZPO63Z.png)
 
 You can set restrictions on VM count,  total VDI size, total RAM size and VCPU count (the latter two quotas are counted off the running and paused VMs only).
 
